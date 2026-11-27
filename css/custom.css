@@ -528,6 +528,22 @@ h1, h2, h3, h4, h5, h6,
   text-decoration: underline;
 }
 
+/* „Detailní informace“ pod tabulkou parametrů (order jako cena) */
+.p-info-wrapper > .kps-detail-link-row {
+  order: -1;
+  width: 100%;
+  margin: -8px 0 20px;
+}
+
+.kps-detail-link-row p {
+  margin: 0;
+}
+
+.kps-detail-link-row a {
+  color: var(--color-secondary);
+  text-decoration: underline;
+}
+
 @media (max-width: 767px) {
   .kps-top-params {
     margin-top: 12px;

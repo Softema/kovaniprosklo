@@ -307,6 +307,20 @@ function init() {
       paramsBox.appendChild(paramsCopy);
       topParamsPrice.parentNode.insertBefore(paramsBox, topParamsPrice);
 
+      /* „Detailní informace“ pod tabulku – desktop: náš odkaz z bloku */
+      /* pod názvem, mobil: původní odstavec šablony (jen přesun).     */
+      var detailLinkEl = document.querySelector('.product-top-summary .product-top-detail-link');
+      if (!detailLinkEl) {
+        var origDetailA = topParamsPrice.parentNode.querySelector('p > a[href="#description"]');
+        detailLinkEl = origDetailA ? origDetailA.parentNode : null;
+      }
+      if (detailLinkEl) {
+        var detailLinkRow = document.createElement('div');
+        detailLinkRow.className = 'kps-detail-link-row';
+        detailLinkRow.appendChild(detailLinkEl);
+        paramsBox.parentNode.insertBefore(detailLinkRow, paramsBox.nextSibling);
+      }
+
       /* Nápověda (?) – stejný Bootstrap tooltip, jaký používá Shoptet */
       var tips = paramsCopy.querySelectorAll('.show-tooltip');
       for (var t = 0; t < tips.length; t++) {
